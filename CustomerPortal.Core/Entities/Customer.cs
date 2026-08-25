@@ -16,5 +16,9 @@ namespace CustomerPortal.Core.Entities
         //stripe customer ID
         public string ? StripeCustomerId { get; set; }
         public DateTime CreatedAt {  get; set; }=DateTime.UtcNow;
+
+        //for One to many collection we add both properties  
+        public ICollection<PaymentLink> PaymentLinks { get; set; } = new List<PaymentLink>();
+        public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
     }
 }

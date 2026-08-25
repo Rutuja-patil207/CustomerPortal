@@ -1,0 +1,44 @@
+﻿@model CustomerPortal.Core.DTO.CreateCustomerRequest
+
+<h2>Add Customer</h2>
+<form asp-action="create" method="post">
+    <div asp-validation-summary="All"></div>
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name"/>
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email"/>
+    </div>
+    <div>
+        <label asp-for=Phone></label>
+        <input asp-for="Phone"/>
+    </div>
+    <button type="submit" >Submit</button>
+</form>
+
+<p><a asp-action="Index">Back To List</a></p>
+
+<form asp-action="create" method="post">
+    <div asp-validation-summary="All"></div>
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name"/>
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-/>
+    </div>
+</form>
+
+
+
+
+
+
+
+
+
+
+

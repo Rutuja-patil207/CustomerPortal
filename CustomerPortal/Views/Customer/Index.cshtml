@@ -1,0 +1,36 @@
+﻿@model List<CustomerPortal.Core.Entities.Customer>
+
+<h2>Customers</h2>
+
+<form asp-controller="Transaction" asp-action="Index" method="get">
+    <select name="customerId">
+        <option value="">Select customer...</option>
+        @foreach (var c in Model)
+        {
+            <option value="@c.Id">@c.Name</option>
+        }
+    </select>
+    <button type="submit">View Transactions</button>
+</form>
+
+<p><a asp-action="Create"> + Add Customer</a></p>
+
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.Email</td>
+                <td>@c.Phone</td>
+            </tr>
+        }
+    </tbody>
+</table>

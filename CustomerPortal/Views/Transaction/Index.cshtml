@@ -1,0 +1,49 @@
+﻿@model List<CustomerPortal.Core.Entities.Transaction>
+
+<h2>Transaction Details</h2>
+@{
+    var Customer = (CustomerPortal.Core.Entities.Customer)ViewBag.Customer;
+}
+
+<h2>Transaction @(Customer !=null ? $"for{Customer.Name}":"")</h2>
+<form asp-action="Index" method="get">
+    <input type="hidden" name="customerId" value="@(Customer?.Id)"/>
+
+    <label>From:</label>
+    <input  type="date" name="from" value="@(ViewBag.From != null ? ((DateTime)ViewBag.From).ToString("yyyy-MM-dd"):"")"/>
+
+    <label>To:</label>
+    <input type="date" name="to" value="@(ViewBag.To != null ? ((DateTime)ViewBag.To).ToString("yyyy-MM-dd"):"")"/>
+    <button type="submit">Filter</button>
+</form>
+
+<table cellpadding="4" border="1">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Tax</th>
+            <th>Charge</th>
+            <th>Total</th>
+            <th>Status</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var t in Model)
+        {
+            <tr>
+                <th>@t.CreatedAt.ToString("dd MMM yyyy")</th>
+                <td>@t.Amount</td>
+                <td>@t.TaxAmount</td>
+                <td>@t.ChargeAmount</td>
+                <td>@t.TotalAmount</td>
+                <td>@t.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p><a asp-controller="Customer" asp-action="Index">Back to customers</a></p>
+
+

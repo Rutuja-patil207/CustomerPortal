@@ -1,0 +1,54 @@
+﻿@model CustomerPortal.Core.DTO.CreatePaymentLinkRequest
+
+<h2>Payment Link Page</h2>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All"></div>
+    <div>
+        <label>Customer</label>
+        <select asp-for="CustomerId">
+            <option value="">Select Customer...</option>
+            @foreach (var c in (List<CustomerPortal.Core.Entities.Customer>)ViewBag.Customers)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label asp-for="Amount"></label>
+        <input asp-for="Amount" />
+    </div>
+    <div>
+        <label asp-for="TaxPercent"></label>
+        <input asp-for="TaxPercent"/>
+    </div>
+    <div>
+        <label asp-for="TransactionChargePercent"></label>
+        <input asp-for="TransactionChargePercent"/>
+    </div>
+    <div>
+        <label>Payment Type</label>
+        <select asp-for="Type">
+            <option value="0">One-time</option>
+            <option value="1">Recurring</option>
+        </select>
+    </div>
+    <div>
+        <label>Recurring Interval (Only used if Recurring</label>
+        <select asp-for="Interval">
+            <option value="0">None</option>
+               <option value="1">Weekly</option>
+            <option value="2">Monthly</option>
+            <option value="3">Yearly</option>
+        </select>
+    </div>
+
+    <div>
+        <label asp-for="ExpiresInHours"></label>
+        <input asp-for="ExpiresInHours" />
+    </div>
+
+    <button type="submit">Generate Payment Link</button>
+
+</form>
+<p><a asp-controller="Customer" asp-action="Index">Back to customers</a></p>

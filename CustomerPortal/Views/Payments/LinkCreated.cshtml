@@ -1,0 +1,20 @@
+﻿@model CustomerPortal.Core.DTO.PaymentLinkResult
+
+<h2>Payment Link Created</h2>
+
+<p>Share this link with your Customer to collect Payment</p>
+<p>
+    <a href="@Model.CheckoutUrl" target="_blank">@Model.CheckoutUrl</a>
+ </p>
+
+@if (Model.ExpiresAt.HasValue)
+{
+    <p>This link expires on: @Model.ExpiresAt.Value.ToString("dd MMM yyyy, HH:mm") UTC</p>
+}
+else
+{
+    <p>This is a recurring link and stays active until cancelled.</p>
+}
+
+<p><a asp-action="Create">Create another payment link</a></p>
+<p><a asp-controller="Customer" asp-action="Index">Back to customers</a></p>
